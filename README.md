@@ -5,6 +5,9 @@
     npm run dev        # local preview at http://localhost:5173
     npm run build      # production files in /dist
 
+The root `index.html` loads the React app from `cl-carpentry-vite-react 2/`.
+The `src/` and `public/` paths below are relative to that folder.
+
 ## Change the content
 Everything the client will answer lives in **src/config.js**:
 email, phone, address, hours, years, projects, rating, review count,
