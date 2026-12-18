@@ -12,6 +12,7 @@ export default defineConfig(async () => {
   }
   return {
     plugins,
+    publicDir: 'cl-carpentry-vite-react 2/public',
     build: { assetsInlineLimit: single ? 100000000 : 4096 },
   }
 })
