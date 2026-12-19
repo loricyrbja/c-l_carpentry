@@ -8,7 +8,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PHONE = /^[+\d][\d\s()-]{6,}$/
 const POSTCODE = /^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/
 
-export default function Contact({ service, setService }) {
+export default function Contact({ service, setService, visit = null, clearVisit }) {
   const [v, setV] = useState({ name: '', email: '', phone: '', postcode: '', message: '', consent: false, website: '' })
   const [err, setErr] = useState({})
   const [state, setState] = useState('idle') // idle | sending | done | failed
@@ -34,18 +34,28 @@ export default function Contact({ service, setService }) {
       document.getElementById(Object.keys(e)[0] === 'consent' ? 'consent' : Object.keys(e)[0])?.focus()
       return
     }
-    if (!CONFIG.formEndpoint) {
+    if (!CONFIG.formEndpoint && !CONFIG.enquiryWebhook) {
       setState('done')
       return
     }
     setState('sending')
     try {
-      const res = await fetch(CONFIG.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name: v.name, email: v.email, phone: v.phone, postcode: v.postcode, service, message: v.message }),
-      })
-      setState(res.ok ? 'done' : 'failed')
+      const payload = {
+        source: 'website enquiry form',
+        submittedAt: new Date().toISOString(),
+        name: v.name, email: v.email, phone: v.phone, postcode: v.postcode, service, message: v.message,
+        visitRequested: !!visit, visitDate: visit?.date || '', visitTime: visit?.slot || '',
+      }
+      const jobs = []
+      if (CONFIG.formEndpoint) {
+        jobs.push(fetch(CONFIG.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) }).then((r) => r.ok))
+      }
+      if (CONFIG.enquiryWebhook) {
+        // Webhooks (Make, Zapier, n8n) do not send CORS headers, so the reply cannot be read. No error means it was sent.
+        jobs.push(fetch(CONFIG.enquiryWebhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) }).then(() => true))
+      }
+      const out = await Promise.allSettled(jobs)
+      setState(out.some((o) => o.status === 'fulfilled' && o.value) ? 'done' : 'failed')
     } catch {
       setState('failed')
     }
@@ -65,7 +75,7 @@ export default function Contact({ service, setService }) {
         <div className="sec-head">
           <Reveal as="h2">Tell us about your project</Reveal>
           <Reveal as="p" className="lede" delay={100}>
-            Send a few details and we will reply within one working day to arrange a free design visit. Prefer to talk? Call <a className="textlink" href={telHref()}>{CONFIG.phone}</a>.
+            Send a few details and we will reply within one working day to arrange a free design visit. Prefer to talk? Call <a className="textlink" href={telHref()}>{CONFIG.phone}</a> or <a className="textlink" href={telHref(CONFIG.phone2)}>{CONFIG.phone2}</a>.
           </Reveal>
         </div>
         <div className="contact-grid">
@@ -96,6 +106,12 @@ export default function Contact({ service, setService }) {
                     <option>Something else</option>
                   </select>
                 </div>
+                {visit && (
+                  <div className="visit-pill" role="status">
+                    <span>{visit.label}</span>
+                    <button type="button" onClick={clearVisit} aria-label="Remove the site visit request">Remove</button>
+                  </div>
+                )}
                 <div className="field">
                   <label htmlFor="message">About the space</label>
                   <textarea id="message" value={v.message} onChange={set('message')} placeholder="Room, rough size, any ideas or photos you plan to send." />
@@ -107,7 +123,7 @@ export default function Contact({ service, setService }) {
                 </div>
                 <div className="err" id="e-consent" aria-live="polite" style={{ margin: '-14px 0 18px' }}>{err.consent}</div>
                 <button className="btn" type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending...' : 'Send enquiry'}</button>
-                {state === 'failed' && <p className="err" role="alert" style={{ marginTop: 12 }}>Something went wrong. Please call {CONFIG.phone} instead.</p>}
+                {state === 'failed' && <p className="err" role="alert" style={{ marginTop: 12 }}>Something went wrong. Please call {CONFIG.phone} or {CONFIG.phone2} instead.</p>}
               </form>
             )}
           </Reveal>
@@ -127,16 +143,16 @@ export default function Contact({ service, setService }) {
             <div className="gbp-body">
               <h3>{CONFIG.company}</h3>
               <p style={{ color: 'var(--muted)', marginTop: 4 }}>Carpenters</p>
-              <Stars className="small" />
+              {CONFIG.showReviews && <Stars className="small" />}
               <dl>
                 <div><dt>Address</dt><dd>{CONFIG.address}</dd></div>
-                <div><dt>Phone</dt><dd><a href={telHref()}>{CONFIG.phone}</a></dd></div>
+                <div><dt>Phone</dt><dd><a href={telHref()}>{CONFIG.phone}</a><br /><a href={telHref(CONFIG.phone2)}>{CONFIG.phone2}</a></dd></div>
                 <div><dt>Email</dt><dd><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></dd></div>
                 <div><dt>Hours</dt><dd>{CONFIG.hours}</dd></div>
               </dl>
               <div className="links">
                 <a className="textlink" href={CONFIG.googleMaps}>Get directions</a>
-                <a className="textlink" href={CONFIG.googleReviews}>Leave a Google review</a>
+                {CONFIG.showReviews && <a className="textlink" href={CONFIG.googleReviews}>Leave a Google review</a>}
               </div>
             </div>
           </Reveal>

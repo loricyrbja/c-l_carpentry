@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://clcarpentryltd.co.uk/sitemap.xml

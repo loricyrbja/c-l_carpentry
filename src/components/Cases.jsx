@@ -107,7 +107,7 @@ export default function Cases() {
     <section className="band" id="work">
       <div className="wrap">
         <div className="sec-head">
-          <Reveal as="h2">Recent projects</Reveal>
+          <div><p className="eyebrow">02 / Our work</p><Reveal as="h2">Recent projects</Reveal></div>
           <Reveal as="p" className="lede" delay={100}>
             Drag the slider across each project to compare before we started with the finished result.
           </Reveal>

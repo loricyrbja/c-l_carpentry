@@ -7,6 +7,7 @@ export default function Prices() {
       <div className="wrap">
         <div className="price-card">
           <Reveal>
+            <p className="eyebrow">04 / Prices</p>
             <h2>Prices</h2>
             <h3 className="price-title">{PRICING.title}</h3>
             <p className="lede">{PRICING.text}</p>

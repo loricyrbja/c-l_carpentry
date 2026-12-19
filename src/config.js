@@ -57,6 +57,7 @@ export const CONFIG = {
   company: 'C&L Carpentry Ltd',
   email: 'hello@example.co.uk', // (?) which email address they use
   phone: '07957 250 012',
+  phone2: '07747 871 421', // second line; confirm labels once the client replies
   address: 'Enfield, London. Full address to confirm', // (?)
   hours: 'Message for enquiries', // (?)
   base: 'Enfield', // (?) where C&L is based. It is highlighted in "Where we work"
@@ -70,8 +71,9 @@ export const CONFIG = {
   googleReviews: '#', // (?) Google Business "write a review" link
   googleMaps: '#', // (?) Google Business map / directions link
   companyNumber: '', // (?) shown in the footer when filled in
-  formEndpoint: '', // paste a Formspree (or similar) URL to make the form send real emails
-  showPreviewBanner: true, // set to false when the real content is in
+  formEndpoint: '', // paste a Formspree (or similar) URL to make the form send real emails to the client
+  enquiryWebhook: '', // (optional) a Make / Zapier / n8n webhook URL that adds each enquiry as a row in a Notion database
+  showReviews: false, // set to true to show the reviews section once real, confirmed reviews are in REVIEWS below
 }
 
 /* (?) Where they work, in segments. The base (CONFIG.base) is highlighted.
@@ -170,3 +172,35 @@ export const STEPS = [
   { t: 'Build', d: 'Our team carries out the work and keeps the site safe and tidy.' },
   { t: 'Handover', d: 'We walk through the finished work with you and put right anything that is not perfect.' },
 ]
+
+/* (?) Questions people ask before booking. Shown on the page and sent to Google as FAQ data.
+   Check every answer with C&L before launch. */
+export const FAQ = [
+  { q: 'What kind of projects do you take on?', a: 'We specialise in larger works: commercial carpentry for bars, lounges, restaurants and shops, new builds, loft conversions, refurbishments and extensions.' },
+  { q: 'Is the site visit really free?', a: 'Yes. We visit, measure up and talk through what you want. You then get a written quote before any work starts.' },
+  { q: 'How much does a loft conversion or extension cost?', a: 'Every project is different, so we price after the site visit. The price depends on the size, the design, the materials and access to the property.' },
+  { q: 'How long will my project take?', a: 'It depends on the size of the job. We give you a start date and a timeline in the written quote, and one person to call during the work.' },
+  { q: 'Which areas of London do you cover?', a: 'We are based in Enfield and work across North, Central, East, South and West London. If you are not sure we reach you, just ask.' },
+  { q: 'Can you work to our architect\'s drawings or with our builder?', a: 'Yes. We work to your drawings, alongside your builder and other trades, or we can help with the design from the start.' },
+]
+
+/* (?) Search engine details. Replace the web address once the real domain is bought. */
+export const SEO = {
+  url: 'https://clcarpentryltd.co.uk/',
+  title: 'Commercial Carpentry, Loft Conversions & Extensions in London | C&L Carpentry',
+  description: 'C&L Carpentry in Enfield, London: commercial carpentry, new builds, loft conversions, refurbishments and extensions. Free site visit and written quote.',
+}
+
+/* Site-visit booking.
+   1. Paste the Calendly link below and the calendar on the site is replaced by the live Calendly one.
+      Calendly then checks the real diary, blocks double bookings and adds the visit to Google or Outlook calendar.
+   2. Leave it empty and the site shows its own calendar. A visitor picks a day and time, and the request
+      goes in with the enquiry (email and/or Notion) for C&L to confirm. */
+export const BOOKING = {
+  calendlyUrl: '', // e.g. 'https://calendly.com/your-name/free-site-visit'
+  openDays: [1, 2, 3, 4, 5], // 0 = Sunday ... 6 = Saturday
+  minNoticeDays: 2, // earliest visit is this many days from today
+  horizonDays: 75, // how far ahead people can book
+  closedDates: [], // 'YYYY-MM-DD' dates to block, for example bank holidays or leave
+  slots: [['Morning', '8 to 12'], ['Afternoon', '12 to 4'], ['Early evening', '4 to 6']], // (?) C&L to confirm
+}

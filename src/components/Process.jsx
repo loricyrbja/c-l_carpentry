@@ -6,7 +6,7 @@ export default function Process() {
     <section id="process">
       <div className="wrap">
         <div className="sec-head">
-          <Reveal as="h2">From first visit to handover</Reveal>
+          <div><p className="eyebrow">03 / How we work</p><Reveal as="h2">From first visit to handover</Reveal></div>
           <Reveal as="p" className="lede" delay={100}>
             You know what happens next at every stage, and who to call.
           </Reveal>

@@ -20,7 +20,7 @@ export default function Footer() {
               <li><a href="#work">Our work</a></li>
               <li><a href="#process">How we work</a></li>
               <li><a href="#prices">Prices</a></li>
-              <li><a href="#reviews">Reviews</a></li>
+              {CONFIG.showReviews && <li><a href="#reviews">Reviews</a></li>}
               <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
@@ -28,9 +28,10 @@ export default function Footer() {
             <h3>Contact</h3>
             <ul>
               <li><a href={telHref()}>{CONFIG.phone}</a></li>
+              <li><a href={telHref(CONFIG.phone2)}>{CONFIG.phone2}</a></li>
               <li><a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li>
               <li><a href={CONFIG.instagramUrl} target="_blank" rel="noreferrer">Instagram</a></li>
-              <li><a href={CONFIG.googleReviews}>Google reviews</a></li>
+              {CONFIG.showReviews && <li><a href={CONFIG.googleReviews}>Google reviews</a></li>}
             </ul>
           </div>
         </div>
@@ -40,6 +41,7 @@ export default function Footer() {
             {CONFIG.companyNumber ? `, company number ${CONFIG.companyNumber}.` : '.'}
           </span>
           <span>Privacy policy &nbsp; Terms</span>
+          <span className="made">Website created by <a href="https://thesweetspotstudio.co.uk" target="_blank" rel="noreferrer">The Sweet Spot Studio</a></span>
         </div>
       </div>
     </footer>

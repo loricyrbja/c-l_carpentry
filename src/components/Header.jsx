@@ -3,7 +3,13 @@ import { CONFIG } from '../config.js'
 import markDark from '../assets/mark-dark.png'
 import markLight from '../assets/mark-light.png'
 
-export const telHref = () => 'tel:' + CONFIG.phone.replace(/\s+/g, '')
+export const PhoneIcon = () => (
+  <svg className="ph-ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+  </svg>
+)
+
+export const telHref = (n = CONFIG.phone) => 'tel:' + n.replace(/\s+/g, '')
 
 export function Logo({ onDark = false, href = '#top' }) {
   return (
@@ -23,8 +29,7 @@ const LINKS = [
   ['work', 'Our work'],
   ['process', 'How we work'],
   ['prices', 'Prices'],
-  ['reviews', 'Reviews'],
-  ['contact', 'Contact'],
+  ...(CONFIG.showReviews ? [['reviews', 'Reviews']] : []),
 ]
 
 export default function Header() {
@@ -73,9 +78,16 @@ export default function Header() {
               </li>
             ))}
           </ul>
+          <div className="menu-phones">
+            <a href={telHref()}><PhoneIcon />{CONFIG.phone}</a>
+            <a href={telHref(CONFIG.phone2)}><PhoneIcon />{CONFIG.phone2}</a>
+          </div>
         </nav>
         <div className="bar-actions">
-          <a className="phone" href={telHref()}>{CONFIG.phone}</a>
+          <div className="phones">
+            <a className="phone" href={telHref()}><PhoneIcon />{CONFIG.phone}</a>
+            <a className="phone" href={telHref(CONFIG.phone2)}><PhoneIcon />{CONFIG.phone2}</a>
+          </div>
           <a className="btn" href="#contact">Enquire now</a>
           <button className="menu-btn" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>
             {open ? 'Close' : 'Menu'}
