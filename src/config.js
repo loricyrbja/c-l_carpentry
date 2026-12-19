@@ -55,7 +55,7 @@ export const HERO_SLIDES = [
 
 export const CONFIG = {
   company: 'C&L Carpentry Ltd',
-  email: 'hello@example.co.uk', // (?) which email address they use
+  email: 'contact@clcarpentryltd.co.uk',
   phone: '07957 250 012',
   phone2: '07747 871 421', // second line; confirm labels once the client replies
   address: 'Enfield, London. Full address to confirm', // (?)
