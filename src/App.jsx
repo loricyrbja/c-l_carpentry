@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { AREAS, CONFIG, FAQ, SEO, SERVICES } from './config.js'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -15,8 +15,6 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
-  const [service, setService] = useState('')
-  const [visit, setVisit] = useState(null)
 
   // Structured data so Google can read the business details
   useEffect(() => {
@@ -59,15 +57,15 @@ export default function App() {
       <main id="main">
         <div id="top" />
         <Hero />
-        <Services onPick={setService} />
+        <Services />
         <Cases />
         <Process />
         <Prices />
         <Faq />
         {CONFIG.showReviews && <Reviews />}
         <Areas />
-        <Visit setVisit={setVisit} />
-        <Contact service={service} setService={setService} visit={visit} clearVisit={() => setVisit(null)} />
+        <Visit />
+        <Contact />
       </main>
       <Footer />
       <div className="mbar">

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BOOKING } from '../config.js'
+import { BOOKING, CONFIG } from '../config.js'
 import { Reveal } from '../hooks.jsx'
 import Calendar, { keyOf } from './Calendar.jsx'
 import CalendlyEmbed from './CalendlyEmbed.jsx'
@@ -11,16 +11,15 @@ const STEPS = [
   ['It is free', 'No charge and no obligation for the design visit.'],
 ]
 
-export default function Visit({ setVisit }) {
+export default function Visit() {
   const [date, setDate] = useState(null)
   const [slot, setSlot] = useState(-1)
   const SLOTS = BOOKING.slots
   const label = date && slot >= 0 ? `Free site visit: ${fmt(date)}, ${SLOTS[slot][0].toLowerCase()} (${SLOTS[slot][1]}).` : ''
 
-  const request = () => {
-    setVisit({ date: keyOf(date), slot: `${SLOTS[slot][0]} (${SLOTS[slot][1]})`, label })
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const mail = label
+    ? `mailto:${CONFIG.email}?subject=${encodeURIComponent('Free site visit request')}&body=${encodeURIComponent(`Hello, I would like to book a free site visit.\n\n${label}\n\nName:\nPhone:\nPostcode:\nWhat I need:\n`)}`
+    : ''
 
   return (
     <section id="visit" className="visit">
@@ -55,7 +54,9 @@ export default function Visit({ setVisit }) {
                   </div>
                 </fieldset>
                 <p className="pl-sum" aria-live="polite">{label || 'Choose a day and a time.'}</p>
-                <button type="button" className="btn" disabled={!label} onClick={request}>{label ? 'Request this visit' : date ? 'Choose a time' : 'Choose a day'}</button>
+                {label
+                  ? <a className="btn" href={mail}>Request this visit by email</a>
+                  : <button type="button" className="btn" disabled>{date ? 'Choose a time' : 'Choose a day'}</button>}
                 <p className="pl-fine">Days and times are samples until C&amp;L confirms the real diary.</p>
               </>
             )}

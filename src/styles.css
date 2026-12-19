@@ -290,7 +290,7 @@ nav.main a:hover { color: var(--timber-text); }
 
 /* ---------- contact ---------- */
 .contact { background: var(--surface); }
-.contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(32px, 5vw, 72px); }
+.contact-grid { display: grid; grid-template-columns: 1.2fr 1fr; align-items: start; gap: clamp(32px, 5vw, 72px); }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 600px) { form .row { grid-template-columns: 1fr; } }
@@ -607,3 +607,13 @@ nav.main a, .phone { white-space: nowrap; }
 .legal .made { flex-basis: 100%; text-align: center; font-size: .78rem; letter-spacing: .04em; }
 .legal .made a { color: #F7F6F2; font-weight: 600; text-decoration: none; border-bottom: 1px solid #A67C52; }
 .legal .made a:hover { color: #C99D6D; }
+
+/* ---------- contact: call / email options ---------- */
+.ways { display: flex; flex-direction: column; gap: 14px; }
+.way { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+.way b { font: 700 clamp(1.25rem, 3.2vw, 1.75rem) var(--sans); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.way-k { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.way-k svg { width: 16px; height: 16px; }
+.way:hover, .way:focus-visible { background: var(--ink); color: var(--on-ink); transform: translateY(-2px); }
+.way:hover .way-k, .way:focus-visible .way-k { color: var(--on-ink); }
+.way-note { color: var(--muted); font-size: .95rem; max-width: 44ch; margin-top: 6px; }

@@ -1,7 +1,7 @@
 import { SERVICES } from '../config.js'
 import { Reveal } from '../hooks.jsx'
 
-export default function Services({ onPick }) {
+export default function Services() {
   return (
     <section id="services">
       <div className="wrap">
@@ -23,7 +23,7 @@ export default function Services({ onPick }) {
               <ul>
                 {s.items.slice(0, 3).map((it) => <li key={it}>{it}</li>)}
               </ul>
-              <a className="more" href="#contact" onClick={() => onPick(s.name)}>Enquire about this <i aria-hidden="true">&rarr;</i></a>
+              <a className="more" href="#contact">Enquire about this <i aria-hidden="true">&rarr;</i></a>
             </Reveal>
           ))}
         </div>

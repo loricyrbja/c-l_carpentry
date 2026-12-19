@@ -71,8 +71,6 @@ export const CONFIG = {
   googleReviews: '#', // (?) Google Business "write a review" link
   googleMaps: '#', // (?) Google Business map / directions link
   companyNumber: '', // (?) shown in the footer when filled in
-  formEndpoint: '', // paste a Formspree (or similar) URL to make the form send real emails to the client
-  enquiryWebhook: '', // (optional) a Make / Zapier / n8n webhook URL that adds each enquiry as a row in a Notion database
   showReviews: false, // set to true to show the reviews section once real, confirmed reviews are in REVIEWS below
 }
 
