@@ -40,7 +40,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} C&amp;L Carpentry Ltd. Registered in England and Wales
             {CONFIG.companyNumber ? `, company number ${CONFIG.companyNumber}.` : '.'}
           </span>
-          <span>Privacy policy &nbsp; Terms</span>
+          <span>Privacy policy &nbsp; Terms &nbsp; <a href="#cookies" data-cookie-settings>Cookie settings</a></span>
           <span className="made">Website created by <a href="https://thesweetspotstudio.co.uk" target="_blank" rel="noreferrer">The Sweet Spot Studio</a></span>
         </div>
       </div>

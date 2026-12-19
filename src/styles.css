@@ -617,3 +617,10 @@ nav.main a, .phone { white-space: nowrap; }
 .way:hover, .way:focus-visible { background: var(--ink); color: var(--on-ink); transform: translateY(-2px); }
 .way:hover .way-k, .way:focus-visible .way-k { color: var(--on-ink); }
 .way-note { color: var(--muted); font-size: .95rem; max-width: 44ch; margin-top: 6px; }
+
+/* ---------- cookie banner ---------- */
+.cookie { position: fixed; z-index: 70; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); max-width: 440px; display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--bg); color: var(--ink); border: 1px solid var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.18); animation: fadeUp .5s var(--ease); }
+.cookie p { font-size: .92rem; line-height: 1.5; margin: 0; }
+.cookie-btns { display: flex; gap: 10px; }
+.cookie-btns .btn { flex: 1; min-height: 46px; padding: 10px 16px; }
+@media (max-width: 900px) { .cookie { left: 12px; right: 12px; max-width: none; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }

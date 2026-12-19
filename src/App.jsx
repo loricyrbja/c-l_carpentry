@@ -13,6 +13,7 @@ import Visit from './components/Visit.jsx'
 import Areas from './components/Areas.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import CookieBanner from './components/CookieBanner.jsx'
 
 export default function App() {
 
@@ -68,6 +69,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <CookieBanner />
       <div className="mbar">
         <a className="btn" href="#contact">Enquire now</a>
       </div>
