@@ -195,7 +195,7 @@ export const SEO = {
    2. Leave it empty and the site shows its own calendar. A visitor picks a day and time, and the request
       goes in with the enquiry (email and/or Notion) for C&L to confirm. */
 export const BOOKING = {
-  calendlyUrl: '', // e.g. 'https://calendly.com/your-name/free-site-visit'
+  calendlyUrl: 'https://calendly.com/contact-clcarpentryltd/30min',
   openDays: [1, 2, 3, 4, 5], // 0 = Sunday ... 6 = Saturday
   minNoticeDays: 2, // earliest visit is this many days from today
   horizonDays: 75, // how far ahead people can book

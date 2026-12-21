@@ -38,7 +38,8 @@ export default function CalendlyEmbed({ url, onBooked }) {
 
   return (
     <div>
-      <div ref={box} className="calendly-box" style={{ minWidth: 0, height: 640 }} />
+      <div ref={box} className="calendly-box" style={{ minWidth: 0, height: 700 }} />
+      <p className="pl-fine">Calendar not showing? <a className="textlink" href={url} target="_blank" rel="noreferrer">Open the booking page</a>.</p>
       {booked && <p className="pl-sum" role="status">Visit booked. A confirmation is on its way to your email.</p>}
     </div>
   )
