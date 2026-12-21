@@ -624,3 +624,8 @@ nav.main a, .phone { white-space: nowrap; }
 .cookie-btns { display: flex; gap: 10px; }
 .cookie-btns .btn { flex: 1; min-height: 46px; padding: 10px 16px; }
 @media (max-width: 900px) { .cookie { left: 12px; right: 12px; max-width: none; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+
+/* visit: heading, intro and steps sit in one column beside the calendar */
+.visit-intro { display: grid; gap: 20px; align-content: start; min-width: 0; }
+.visit-intro h2 { margin: 0; }
+.visit-intro .lede { margin: 0 0 12px; }

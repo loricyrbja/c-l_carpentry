@@ -24,18 +24,18 @@ export default function Visit() {
   return (
     <section id="visit" className="visit">
       <div className="wrap">
-        <div className="sec-head">
-          <Reveal as="h2">Book a free site visit</Reveal>
-          <Reveal as="p" className="lede" delay={100}>Pick a day that suits you. We will confirm by phone or email.</Reveal>
-        </div>
         <div className="visit-grid">
-          <Reveal>
-            <ol className="visit-steps">
-              {STEPS.map(([h, p], i) => (
-                <li key={h}><span>{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>
-              ))}
-            </ol>
-          </Reveal>
+          <div className="visit-intro">
+            <Reveal as="h2">Book a free site visit</Reveal>
+            <Reveal as="p" className="lede" delay={100}>Pick a day that suits you. We will confirm by phone or email.</Reveal>
+            <Reveal>
+              <ol className="visit-steps">
+                {STEPS.map(([h, p], i) => (
+                  <li key={h}><span>{i + 1}</span><div><h3>{h}</h3><p>{p}</p></div></li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
           <Reveal className="visit-card" delay={100}>
             {BOOKING.calendlyUrl ? (
               <CalendlyEmbed url={BOOKING.calendlyUrl} />
